@@ -1,0 +1,20 @@
+---
+title: "Cómo genero un catálogo en PDF desde Excel con Python"
+date: "2026-12-13"
+description: "Cómo separo precios, imágenes y diseño para actualizar una tarifa sin editar cada página a mano."
+category: "Automatización"
+---
+
+Una tarifa puede cambiar cuando el catálogo ya está maquetado. Si el mismo modelo aparece en varias páginas, corregir una sola cifra obliga a buscar todas sus apariciones. Para resolverlo, separé la información del producto del diseño de la página.
+
+## Un cambio en Excel
+
+Organizo el trabajo en tres archivos de Excel. Uno contiene los textos y los precios, otro indica dónde está cada imagen y el tercero define la distribución de los elementos. Así puedo cambiar una foto sin tocar el precio ni desplazar el resto de la composición.
+
+## Primero, una página de prueba
+
+Imaginemos que cambia el precio de un mueble de 80 cm. Localizo su referencia, actualizo el importe y selecciono las páginas donde aparece. Python lee los archivos y genera un PDF con esa selección. Esto me permite revisar la tarifa junto a la fotografía correspondiente antes de generar el documento completo.
+
+## Qué reviso al terminar
+
+Compruebo que la referencia, la medida y el acabado coincidan, que el precio sea el correcto y que los textos largos no tapen la imagen. Si falta una fotografía, reviso su ruta en Excel. La ventaja de este proceso es que la siguiente edición parte de los datos corregidos.

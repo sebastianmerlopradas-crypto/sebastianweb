@@ -5,10 +5,9 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const navLinks = [
-  { href: '/#metodo', label: 'Método' },
-  { href: '/#proceso', label: 'Proceso' },
+  { href: '/#proyectos', label: 'Proyectos' },
   { href: '/blog', label: 'Blog' },
-  { href: '/#contacto', label: 'Contacto' },
+  { href: '/#sobre-mi', label: 'Sobre mí' },
 ]
 
 export default function Navbar() {
@@ -29,7 +28,7 @@ export default function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
         scrolled
-          ? 'bg-surface/90 backdrop-blur-md border-b border-border shadow-sm'
+          ? 'bg-white/85 backdrop-blur-md border-b border-border shadow-sm'
           : 'bg-transparent'
       }`}
     >
@@ -66,7 +65,7 @@ export default function Navbar() {
           href="/#contacto"
           className="hidden md:inline-flex btn-primary text-sm"
         >
-          Inicia tu proyecto
+          Contactar
         </Link>
 
         {/* Hamburger mobile */}
@@ -85,7 +84,7 @@ export default function Navbar() {
       {/* Mobile menu */}
       <div
         className={`md:hidden overflow-hidden transition-all duration-500 ease-in-out ${
-          open ? 'max-h-96 bg-surface/95 backdrop-blur-md border-b border-border shadow-sm' : 'max-h-0'
+          open ? 'max-h-96 bg-white/95 backdrop-blur-md border-b border-border shadow-sm' : 'max-h-0'
         }`}
       >
         <ul className="px-6 pb-6 pt-2 flex flex-col gap-4">
@@ -93,6 +92,7 @@ export default function Navbar() {
             <li key={href}>
               <Link
                 href={href}
+                onClick={() => setOpen(false)}
                 className="block text-base text-muted hover:text-text transition-colors py-1"
               >
                 {label}
@@ -100,8 +100,8 @@ export default function Navbar() {
             </li>
           ))}
           <li className="pt-2">
-            <Link href="/#contacto" className="btn-primary w-full justify-center">
-              Inicia tu proyecto
+            <Link href="/#contacto" onClick={() => setOpen(false)} className="btn-primary w-full justify-center">
+              Contactar
             </Link>
           </li>
         </ul>

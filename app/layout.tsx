@@ -3,7 +3,6 @@ import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
 import './globals.css'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import ParallaxBackground from '@/components/ParallaxBackground'
 
 const cormorant = Cormorant_Garamond({
   weight: ['300', '400', '500', '600'],
@@ -23,21 +22,12 @@ const BASE_URL = 'https://sebastianweb.es'
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: 'Sebastián Merlo Pradas — Diseñador Web Freelance',
+    default: 'Sebastián Merlo Pradas — Gestión empresarial, datos y automatización',
     template: '%s | Sebastián Merlo Pradas',
   },
   description:
-    'Diseñador y desarrollador web freelance. Creo páginas web a medida con código limpio, IA y criterio estético para negocios, autores, artistas y profesionales.',
-  keywords: [
-    'diseñador web freelance',
-    'creador de páginas web',
-    'desarrollo web a medida',
-    'páginas web para negocios',
-    'diseño web profesional',
-    'Sebastián Merlo Pradas',
-    'SMP',
-    'web developer España',
-  ],
+    'Proyectos de Sebastián Merlo Pradas en desarrollo web, comercio electrónico y automatización.',
+  keywords: ['gestión empresarial', 'análisis de datos', 'Python', 'comercio electrónico', 'Sebastián Merlo'],
   authors: [{ name: 'Sebastián Merlo Pradas', url: BASE_URL }],
   creator: 'Sebastián Merlo Pradas',
   openGraph: {
@@ -45,15 +35,22 @@ export const metadata: Metadata = {
     locale: 'es_ES',
     url: BASE_URL,
     siteName: 'Sebastián Merlo Pradas',
-    title: 'Sebastián Merlo Pradas — Diseñador Web Freelance',
+    title: 'Sebastián Merlo Pradas — Gestión empresarial, datos y automatización',
     description:
-      'Páginas web únicas, rápidas y con identidad propia. Trabajo con IA y código artesanal para crear webs que convierten visitas en clientes.',
+      'Proyectos de desarrollo web, comercio electrónico y automatización.',
+    images: [
+      {
+        url: '/retrato.webp',
+        alt: 'Sebastián Merlo Pradas — Gestión empresarial, datos y automatización',
+      },
+    ],
   },
   twitter: {
-    card: 'summary',
-    title: 'Sebastián Merlo Pradas — Diseñador Web Freelance',
+    card: 'summary_large_image',
+    title: 'Sebastián Merlo Pradas — Gestión empresarial, datos y automatización',
     description:
-      'Páginas web únicas, rápidas y con identidad propia. Trabajo con IA y código artesanal.',
+      'Proyectos de desarrollo web, comercio electrónico y automatización.',
+    images: ['/retrato.webp'],
   },
   robots: {
     index: true,
@@ -74,7 +71,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#f7fbfc',
+  themeColor: '#fffdf8',
 }
 
 export default function RootLayout({
@@ -84,10 +81,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es" className={`${cormorant.variable} ${dmSans.variable}`}>
+      <head><link rel="stylesheet" href="/perfil.css" /></head>
       <body className="grain min-h-screen flex flex-col">
-        <ParallaxBackground />
         <Navbar />
-        <main className="relative z-10 flex-1">{children}</main>
+        <main className="flex-1">{children}</main>
         <Footer />
       </body>
     </html>

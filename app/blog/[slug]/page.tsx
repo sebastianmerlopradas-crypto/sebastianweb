@@ -88,7 +88,7 @@ export default function BlogPostPage({ params }: Props) {
             <span aria-hidden="true">/</span>
             <Link href="/blog" className="hover:text-accent transition-colors">Blog</Link>
             <span aria-hidden="true">/</span>
-            <span className="text-text truncate max-w-[200px]">{post.title}</span>
+            <span className="text-text break-words">{post.title}</span>
           </nav>
 
           <header className="mb-12">
@@ -150,7 +150,7 @@ export default function BlogPostPage({ params }: Props) {
               <div>
                 <p className="text-sm text-muted mb-1">¿Te ha resultado útil?</p>
                 <p className="text-sm text-text">
-                  Hablemos de cómo mejorar tu presencia online.
+                  Puedes escribirme para comentar este artículo.
                 </p>
               </div>
               <Link href="/#contacto" className="btn-primary shrink-0">

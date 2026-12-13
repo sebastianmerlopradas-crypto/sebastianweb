@@ -63,7 +63,7 @@ export function getAllPosts(): PostMeta[] {
         category: data.category ?? 'Sin categoría',
         image: typeof data.image === 'string' ? data.image : undefined,
         tags: parseTags(data.tags),
-        readingTime: rt.text,
+        readingTime: Math.ceil(rt.minutes) + " min de lectura",
       }
     })
     .sort((a, b) => parseDate(b.date) - parseDate(a.date))
@@ -85,7 +85,7 @@ export function getPostBySlug(slug: string): Post | null {
     category: data.category ?? 'Sin categoría',
     image: typeof data.image === 'string' ? data.image : undefined,
     tags: parseTags(data.tags),
-    readingTime: rt.text,
+    readingTime: Math.ceil(rt.minutes) + " min de lectura",
     content,
   }
 }
