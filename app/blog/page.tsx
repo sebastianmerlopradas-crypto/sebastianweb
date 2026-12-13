@@ -5,13 +5,13 @@ import { getAllPosts } from '@/lib/blog'
 export const metadata: Metadata = {
   title: 'Blog',
   description:
-    'Artículos sobre diseño web, negocio digital, SEO y tendencias en desarrollo web. Por Sebastián Merlo Pradas.',
+    'Experiencias sobre datos, automatización, desarrollo web y comercio electrónico.',
   alternates: {
     canonical: 'https://sebastianweb.es/blog',
   },
   openGraph: {
     title: 'Blog — Sebastián Merlo Pradas',
-    description: 'Artículos sobre diseño web, negocio digital, SEO y tendencias.',
+    description: 'Experiencias sobre datos, automatización, desarrollo web y comercio electrónico.',
     url: 'https://sebastianweb.es/blog',
   },
 }
@@ -28,11 +28,10 @@ export default function BlogPage() {
           <div className="divider mb-10" aria-hidden="true" />
           <h1 className="heading-xl max-w-2xl text-balance">
             Ideas sobre{' '}
-            <em className="text-accent not-italic">diseño web</em> y negocio digital
+            <em className="text-accent not-italic">automatización</em> y negocio digital
           </h1>
           <p className="body-lg mt-6 max-w-lg">
-            Tendencias, consejos y reflexiones sobre desarrollo web, visibilidad online
-            y por qué cualquier negocio necesita una web profesional.
+            Casos prácticos de gestión, análisis de datos y desarrollo web.
           </p>
         </header>
 
