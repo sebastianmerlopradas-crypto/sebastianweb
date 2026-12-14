@@ -5,6 +5,8 @@ description: "Aprende a agrupar ventas de Excel por modelo con pandas, descontar
 category: "Análisis de datos"
 ---
 
+> **El caso en 30 segundos.** Parto de un Excel con seis líneas de venta —incluida una devolución y dos precios distintos para el mismo modelo— y lo convierto con Python y pandas en un informe por modelo. El resultado separa dos preguntas que suelen mezclarse: qué modelo vende más unidades (Alba, 12) y cuál aporta más euros (Prado, 2.180 €). Datos ficticios, método real: limpieza previa, importe calculado línea a línea y totales comprobados antes de compartir el informe.
+
 En una reunión comercial, alguien pregunta qué modelo se vende más. Una persona responde que el Alba y otra señala el Prado. Las dos han consultado el mismo Excel y ambas tienen razón. ¿Cómo es posible?
 
 La primera ha contado muebles. La segunda ha sumado euros. Si vas a organizar el espacio del almacén, te interesa saber cuántas unidades salen y cuántas vuelven. Si quieres explicar la facturación del mes, necesitas conocer el importe que aporta cada modelo.
@@ -68,6 +70,43 @@ La última línea [guarda el resultado en otro libro de Excel](https://pandas.py
 ## Interpreta el resultado
 
 Al abrir el resumen, encontrarás tres filas ordenadas por unidades netas.
+
+<table>
+  <thead>
+    <tr>
+      <th>Modelo</th>
+      <th>Unidades netas</th>
+      <th>Importe neto</th>
+      <th>Lectura</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Alba</strong></td>
+      <td>12</td>
+      <td>1.800 €</td>
+      <td>Líder en unidades, tras descontar la devolución</td>
+    </tr>
+    <tr>
+      <td><strong>Prado</strong></td>
+      <td>8</td>
+      <td>2.180 €</td>
+      <td>Líder en euros, respetando sus dos precios</td>
+    </tr>
+    <tr>
+      <td><strong>Vega</strong></td>
+      <td>4</td>
+      <td>760 €</td>
+      <td>Menor volumen y menor importe</td>
+    </tr>
+    <tr>
+      <td><strong>Total</strong></td>
+      <td><strong>24</strong></td>
+      <td><strong>4.740 €</strong></td>
+      <td>26 vendidas menos 2 devueltas</td>
+    </tr>
+  </tbody>
+</table>
 
 - **Alba** suma 12 unidades y 1.800 euros una vez descontada la devolución.
 - **Prado** suma 8 unidades y 2.180 euros al respetar los dos precios.
