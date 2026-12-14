@@ -1,0 +1,84 @@
+---
+title: "Cómo analizar ventas por modelo en Excel con Python y pandas"
+date: "2026-12-14"
+description: "Aprende a agrupar ventas de Excel por modelo con pandas, descontar devoluciones y distinguir qué producto lidera en unidades y cuál factura más."
+category: "Análisis de datos"
+---
+
+En una reunión comercial, alguien pregunta qué modelo se vende más. Una persona responde que el Alba y otra señala el Prado. Las dos han consultado el mismo Excel y ambas tienen razón. ¿Cómo es posible?
+
+La primera ha contado muebles. La segunda ha sumado euros. Si vas a organizar el espacio del almacén, te interesa saber cuántas unidades salen y cuántas vuelven. Si quieres explicar la facturación del mes, necesitas conocer el importe que aporta cada modelo.
+
+Vamos a resolver las dos preguntas con un único informe. **Todos los nombres de producto, cantidades y precios de este ejercicio son ficticios.** Puedes reproducirlo en una hoja nueva sin utilizar información de tu empresa.
+
+## Prepara seis líneas de venta
+
+Abre Excel, llama Ventas a la primera hoja y copia el siguiente bloque en la celda A1. Los campos están separados por tabulaciones. Comprueba que ocupan tres columnas y guarda el libro como ventas.xlsx en la carpeta de trabajo de tu cuaderno de Python.
+
+```text
+Modelo	Unidades	Precio
+Alba	8	150
+Prado	5	280
+Vega	4	190
+Alba	6	150
+Prado	3	260
+Alba	-2	150
+```
+
+Cada fila representa una línea de documento. El precio es unitario, en euros, con el descuento ya aplicado y sin IVA. La última línea recoge la devolución de dos muebles Alba al precio original. Por eso las unidades llevan signo negativo y el precio sigue siendo positivo.
+
+Fíjate en las dos ventas del Prado. Cinco unidades salieron a 280 euros y otras tres a 260. Si multiplicas las ocho por el último precio, obtienes 2.080 euros. Perderías 100 euros en el informe. Para conservar el valor de cada operación, primero hay que multiplicar y después sumar.
+
+## Lee el archivo y comprueba los datos
+
+En un cuaderno de Jupyter con pandas y openpyxl instalados, carga pandas con el alias pd. Ejecuta los bloques de Python en orden. La función [read_excel de pandas](https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html) permite elegir la hoja y las columnas que vas a utilizar.
+
+```python
+ventas = pd.read_excel(
+    "ventas.xlsx", sheet_name="Ventas",
+    usecols=["Modelo", "Unidades", "Precio"]
+)
+ventas["Modelo"] = ventas["Modelo"].astype("string").str.strip()
+for campo in ["Unidades", "Precio"]:
+    ventas[campo] = pd.to_numeric(ventas[campo], errors="raise")
+
+if ventas.isna().any().any() or ventas["Modelo"].eq("").any():
+    raise ValueError("Revisa los campos vacíos antes de sumar")
+```
+
+Un espacio al final de Alba puede separar en dos filas lo que debería aparecer junto. La operación de limpieza elimina esos espacios. Si falta un precio, el cálculo se detiene para que puedas localizar la incidencia. Rellenarlo con un cero equivaldría a dar por hecho que el mueble se entregó gratis.
+
+## Agrupa por modelo y guarda el resumen
+
+Ahora añade el importe de cada línea. Con [groupby](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html) reúnes las operaciones que comparten modelo y puedes sumar por separado las unidades y los euros.
+
+```python
+ventas["Importe"] = ventas["Unidades"] * ventas["Precio"]
+resumen = (
+    ventas.groupby("Modelo", as_index=False)[["Unidades", "Importe"]]
+    .sum()
+    .sort_values("Unidades", ascending=False)
+)
+print(resumen.to_string(index=False))
+resumen.to_excel("resumen_por_modelo.xlsx", index=False)
+```
+
+La última línea [guarda el resultado en otro libro de Excel](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_excel.html). Si quieres conservar informes de distintos meses, incluye el periodo en el nombre del archivo antes de volver a ejecutar el bloque.
+
+## Interpreta el resultado
+
+Al abrir el resumen, encontrarás tres filas ordenadas por unidades netas.
+
+- **Alba** suma 12 unidades y 1.800 euros una vez descontada la devolución.
+- **Prado** suma 8 unidades y 2.180 euros al respetar los dos precios.
+- **Vega** suma 4 unidades y 760 euros.
+
+Antes de compartir las cifras, comprueba los totales con el documento de origen. De los 26 muebles vendidos se devolvieron dos. El saldo es de **24 unidades y 4.740 euros**. Si tu informe muestra 5.040 euros, revisa si has dejado fuera el abono de 300 euros.
+
+Alba representa la mitad de las unidades netas. Prado, con cuatro unidades menos, aporta 380 euros más. Para saber cuál deja mayor margen todavía faltan los costes. Tampoco pediría más unidades de Alba sin consultar las existencias y el plazo de reposición.
+
+## Una pregunta para la próxima reunión
+
+¿Cambiaría la clasificación si un solo cliente hubiera comprado ocho muebles Alba? En ese caso convendría distinguir una operación puntual de una demanda repartida entre varios compradores. Para investigarlo, añade una columna con un identificador anónimo de cliente y agrupa por modelo y cliente.
+
+En [mis proyectos de análisis de ventas](/#proyectos) puedes ver otra forma de explorar los datos, esta vez por acabado. La próxima vez que prepares un informe, prueba a escribir la decisión que quieres tomar encima de la primera columna. Así sabrás si te falta algún dato antes de empezar a sumar.
