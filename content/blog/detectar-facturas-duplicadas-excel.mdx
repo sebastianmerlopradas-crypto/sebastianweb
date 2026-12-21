@@ -1,0 +1,68 @@
+---
+title: "Cómo detectar facturas duplicadas en Excel antes de pagar"
+date: "2026-12-21"
+description: "Aprende a detectar posibles facturas duplicadas en Excel por proveedor y número, revisar diferencias de importe y decidir qué hacer antes del pago."
+category: "Administración"
+---
+
+Una factura llega por correo el lunes. El jueves, el proveedor vuelve a enviarla junto con el albarán que faltaba. Si dos personas registran los documentos por separado, la misma compra puede aparecer dos veces en la propuesta de pagos.
+
+Hay un detalle que complica la revisión. El primer registro recoge 480 euros y el segundo, 408. Si buscas importes repetidos, ambos pasan el filtro. ¿Por dónde empezarías a comprobarlos?
+
+Te propongo un ejercicio con seis registros ficticios. Al terminar tendrás cuatro filas señaladas, dos casos que investigar y, después de consultar los justificantes del ejemplo, una sola anotación duplicada.
+
+## Qué identifica a una factura en tu listado
+
+Imagina que trabajas con facturas ordinarias de una misma empresa compradora y un solo ejercicio. Cada fila representa una factura completa. Si tu programa exporta una fila por producto, agrupa antes las líneas de cada documento. De lo contrario, una factura con cinco artículos podría generar cinco avisos.
+
+Para esta primera revisión utiliza el código del proveedor y la referencia completa que figura en su factura, incluida la serie. Dos proveedores pueden utilizar el mismo número. También puede ocurrir que un proveedor tenga dos series con idéntica numeración.
+
+Conserva el importe como dato de contraste. Precisamente porque alguien puede teclearlo mal, interesa que una diferencia de unos euros deje el aviso a la vista.
+
+## Prepara una hoja de prueba
+
+Abre un libro en blanco y copia este bloque en la celda A1. Los campos están separados por tabuladores. Si Excel los coloca en una sola columna, utiliza la opción Texto en columnas y selecciona el tabulador como separador.
+
+```text
+Proveedor	Factura	Euros
+P01	A-104	480
+P02	A-104	480
+P01	A-104	408
+P03	B-220	315
+P03	B-220	315
+P03	C-220	315
+```
+
+Antes de seguir, fíjate en las dos primeras filas de datos. Coinciden la referencia y el importe, pero cada factura pertenece a un proveedor distinto. Al final del listado ocurre algo parecido con las series B y C. Esas pequeñas diferencias son las que queremos conservar.
+
+## Cuenta cuántas veces aparece cada pareja
+
+Escribe «Coincidencias» en D1. En D2 introduce esta fórmula para Excel en español y cópiala hasta D7. Si tu configuración utiliza comas como separador de argumentos, sustituye los puntos y coma.
+
+```text
+=CONTAR.SI.CONJUNTO($A$2:$A$7;A2;$B$2:$B$7;B2)
+```
+
+La función [CONTAR.SI.CONJUNTO de Excel](https://support.microsoft.com/es-es/excel/functions/countifs-function) cuenta las filas que cumplen todos los criterios a la vez. Los signos de dólar mantienen fijos los rangos de búsqueda. Las referencias A2 y B2 cambian al copiar la fórmula para que cada fila se compare con el listado completo.
+
+De arriba abajo deberías obtener 2, 1, 2, 2, 2 y 1. Filtra la columna D para mostrar los valores superiores a uno. Verás tanto la primera aparición como la segunda. Así puedes cotejarlas sin perder de vista el registro original.
+
+Si amplías el ejercicio, ajusta el final de ambos rangos. Y comprueba primero las filas que carezcan de proveedor o referencia. Una celda vacía merece una revisión propia.
+
+## Cuatro avisos y dos decisiones distintas
+
+En el primer caso, P01 y A-104, abre los dos documentos recibidos. Supongamos que ambos contienen la misma factura de 480 euros y que la segunda anotación está pendiente de tramitar. El registro de 408 euros corresponde a una transcripción incorrecta del mismo documento. Corrige la propuesta de pagos según el procedimiento de tu empresa y deja constancia del motivo.
+
+En el segundo caso, P03 y B-220, imagina que el justificante de la segunda anotación dice B-221. Son dos facturas distintas de 315 euros. Tras corregir la referencia, ambas deben seguir en el listado si están pendientes de pago.
+
+Puedes comprobarlo cambiando B6 por B-221. Al quitar el filtro verás que D5 y D6 pasan a valer uno. El importe de ambas filas sigue siendo idéntico.
+
+La opción [Quitar duplicados de Excel](https://support.microsoft.com/es-es/excel/find-and-remove-duplicates) elimina datos de forma permanente. Si la hubieras aplicado al principio sobre las columnas A y B, habrías perdido una factura válida del segundo proveedor investigado.
+
+## Deja una pista para quien revise mañana
+
+Añade tres columnas al listado de trabajo. En la primera anota el estado de la revisión, en la segunda el documento consultado y en la tercera la decisión tomada. Una nota como «Referencia corregida a B-221 tras cotejar el original» explica mucho más que una celda pintada de amarillo.
+
+Antes de preparar la remesa, contrasta también los casos señalados con el historial de pagos. Una factura que solo aparece una vez en la hoja de hoy podría haberse abonado la semana pasada.
+
+Si te interesa seguir trabajando con registros comerciales, en mi guía sobre [análisis de ventas por modelo con Python y pandas](/blog/analizar-ventas-por-modelo-excel-python-pandas) explico cómo tratar las devoluciones. También puedes consultar otros [proyectos de gestión y automatización](/#proyectos).
