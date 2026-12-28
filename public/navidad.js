@@ -3,42 +3,33 @@ if (Date.now() >= Date.parse('2027-01-07T00:00:00+01:00')) return
 const box=document.querySelector('#postal')
 if (!box || box.children.length) return
 box.hidden=false
-let seed=1234
-const rand=()=> (seed=seed*16807%2147483647)/2147483647
-let art='<ellipse cx="250" cy="557" rx="211" ry="25" fill="#32606b" opacity=".14" filter="url(#mist)"/><path d="M238 490h24v66h-24" fill="#734831"/>'
-let lamps=[]
-for(let j=0;j<10;j++){
- const y=498-j*43,w=192-j*17
- for(let k=0;k<76;k++){
- const t=(k%2?1:-1)*(1-Math.floor(k/2)/38),x=250+t*w, end=y+36*(1-t*t)+rand()*13
- let d='M250 '+(y-Math.min(102,y-79))+' Q'+(250+t*w*.48)+' '+(end-18)+' '+x+' '+end
- const c=['#154342','#0b3837','#226052','#286459','#133f3d'][Math.floor(rand()*5)]
- art+='<path d="'+d+' l'+(-t*18-9)+' -4 l6 10 Q'+(250+t*w*.25)+' '+(end-9)+' 250 '+(y-Math.min(102,y-79))+'" fill="'+c+'" stroke="'+c+'" stroke-width="2"/>'
- if(rand()<.38)art+='<path d="M'+x+' '+end+'l'+(-t*22)+' -9" stroke="#bfdad1" stroke-width="3" opacity=".52"/>'
- }
-}
-for(let j=0;j<7;j++){
- let w=172-j*24,y=473-j*59
- art+='<path d="M'+(250-w)+' '+y+' q'+w+' 70 '+2*w+' 0" fill="none" stroke="#b48b48" stroke-width="1.6"/>'
- for(let i=0;i<=2*w/17;i++){
- let t=i/Math.floor(2*w/17),x=250+w*(2*t-1),h=y+140*t*(1-t)
- lamps.push([x,h])
- }
- for(let i=0;i<w/44;i++){
- let x=250+(rand()*1.6-.8)*w
- art+='<circle cx="'+x+'" cy="'+(y-12+rand()*19)+'" r="'+(5+rand()*5)+'" fill="url(#ball)"/>'
- }
-}
-lamps.sort((a,b)=>b[1]-a[1])
-for(const [x,y] of lamps)art+='<g class="luz"><circle cx="'+x+'" cy="'+y+'" r="23" fill="url(#oro)"/><circle cx="'+x+'" cy="'+y+'" r="3.6" fill="#fffddd"/></g>'
-box.insertAdjacentHTML('beforeend',`<p class="fiesta">¡Feliz Navidad!</p><svg class="arbol" viewBox="0 0 500 600" aria-hidden="true"><defs>
-<filter id="mist"><feGaussianBlur stdDeviation="10"/></filter>
-<radialGradient id="ball" cx=".32" cy=".25" r=".78"><stop stop-color="#fff5c3"/><stop offset=".35" stop-color="#edbc65"/><stop offset="1" stop-color="#985021"/></radialGradient>
-<radialGradient id="oro"><stop stop-color="#fffbc2"/><stop offset=".28" stop-color="#ffbf3e" stop-opacity=".8"/><stop offset="1" stop-color="#ffab23" stop-opacity="0"/></radialGradient></defs>${art}
-<g class="estrella"><circle cx="250" cy="57" r="57" fill="url(#oro)"/><path fill="#ffe48d" stroke="#cc8b2d" stroke-width="2" d="M250 19L260 45L289 47L267 66L274 94L250 78L226 94L233 66L211 47L240 45Z"/><path fill="#fffbe0" d="M250 21L255 52L285 48L255 61L273 92L250 64L227 92L245 61L215 48L245 52Z"/></g></svg>`)
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-const lights=box.querySelectorAll('.luz')
-lights.forEach((g,i)=>g.animate([{opacity:.06},{opacity:1}],{delay:350+4400*i/lights.length,duration:260,fill:'both'}))
-box.querySelector('.estrella').animate([{opacity:.08},{opacity:1}],{delay:5040,duration:650,fill:'both'})
-}
+box.innerHTML=`<svg viewBox="0 0 180 130" width="160" style="display:block;max-width:100%" role="img" aria-label="¡Feliz Año Nuevo 2027!">
+<defs>
+<linearGradient id="smpGold" x2="0" y2="1">
+<stop stop-color="#885115"/><stop offset=".32" stop-color="#efbb53"/><stop offset=".46" stop-color="#ffe294"/><stop offset=".57" stop-color="#b97514"/><stop offset="1" stop-color="#975410"/>
+</linearGradient>
+<path id="smpSpark" d="M0 -12 Q1 -1 9 0 Q1 1 0 12 Q-1 1 -9 0 Q-1 -1 0 -12" fill="#d79c32"/>
+</defs>
+<text x="90" y="25" text-anchor="middle" fill="#12574f" font-family="Georgia,serif" font-size="19" font-style="italic">¡Feliz Año Nuevo!</text>
+<g stroke="#c3954a" stroke-width=".8"><path d="M32 43H77 M103 43H148 M48 113H77 M103 113H132"/></g>
+<g font-family="Georgia,serif" font-weight="bold" font-size="67" text-anchor="middle" stroke="#975812" stroke-width=".65">
+${[...'2027'].map((d,i)=>`<text class="digit" x="${34.5+i*37}" y="98" fill="url(#smpGold)">${d}</text>`).join('')}
+</g>
+<g class="sparks"><use href="#smpSpark" x="90" y="43"/><use href="#smpSpark" x="90" y="113"/><use href="#smpSpark" x="10" y="53"/><use href="#smpSpark" x="170" y="96"/></g>
+</svg>`
+if(matchMedia('(prefers-reduced-motion: reduce)').matches || !box.animate) return
+const loop={duration:5000,iterations:Infinity}
+box.querySelectorAll('.digit').forEach((el,i)=>{
+ const start=i*.1
+ el.animate([
+ {opacity:.45,offset:0}, {opacity:.45,offset:start},
+ {opacity:1,filter:'drop-shadow(0 0 4px #ffcf52)',offset:start+.08},
+ {filter:'none',opacity:1,offset:start+.18},
+ {filter:'none',opacity:1,offset:.55+i*.045},
+ {filter:'brightness(1.38) drop-shadow(0 0 3px #ffd45b)',opacity:1,offset:.61+i*.045},
+ {filter:'none',opacity:1,offset:.69+i*.045},
+ {opacity:1,offset:.91},{opacity:.45}
+ ],loop)
+})
+box.querySelector('.sparks').animate([{opacity:.18},{opacity:.18,offset:.39},{opacity:1,offset:.48},{opacity:.55,offset:.6},{opacity:1,offset:.76},{opacity:.18}],loop)
 })()
