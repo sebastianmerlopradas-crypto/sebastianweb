@@ -1,0 +1,90 @@
+---
+title: "¿Tu página web funciona correctamente? Eso no significa que sea segura."
+date: "2026-12-28"
+description: "Mi web funcionaba perfectamente, pero tenía 69 alertas de seguridad en Dependabot. Así actualicé Next.js y React, comprobé el resultado y dejé un mantenimiento semanal."
+category: "Seguridad web"
+image: "/blog/pagina-web-funciona-no-significa-segura.svg"
+tags: ["seguridad web", "mantenimiento preventivo", "Dependabot", "Next.js", "React"]
+---
+
+## El caso en 30 segundos
+
+Mi página web funcionaba perfectamente. Se abría rápido, el blog cargaba, los enlaces respondían y no había ningún error a la vista. Sin embargo, el 22 de diciembre de 2026 entré a revisar el repositorio y me encontré con **69 alertas de seguridad abiertas en GitHub Dependabot**: 5 críticas, 32 altas, 27 moderadas y 5 bajas. Dediqué buena parte de ese día, entre la mañana y la tarde, a actualizar las piezas afectadas, comprobar que todo seguía funcionando y publicar la nueva versión. El resultado final fue **cero alertas abiertas**. Y la lección, sencilla: que una web funcione no significa que esté mantenida.
+
+## Lo que no se ve cuando entras en una web
+
+Cuando visitamos una página, solo vemos el resultado: textos, imágenes, botones. Debajo hay una base de piezas de software —en mi caso, entre otras, Next.js y React— y cada una de esas piezas depende a su vez de otras. Es lo que se llama **dependencias**: componentes que otros han programado y que mi web reutiliza.
+
+Con el tiempo, en algunas de esas piezas se descubren fallos de seguridad. Cuando eso ocurre, GitHub Dependabot avisa de que una dependencia que uso tiene una vulnerabilidad conocida y de que existe una versión corregida. El aviso no significa que alguien haya entrado en mi web; significa que hay una puerta conocida que conviene cerrar actualizando. Si nadie mira esos avisos, se acumulan en silencio, porque la web sigue funcionando igual de bien por fuera.
+
+Eso es exactamente lo que me pasó. No hubo ningún incidente ni ningún síntoma visible. Simplemente, llevaba tiempo sin hacer una revisión de mantenimiento en profundidad, y los avisos se habían ido sumando hasta llegar a 69.
+
+| Gravedad de la alerta | Número |
+|---|---:|
+| Críticas | 5 |
+| Altas | 32 |
+| Moderadas | 27 |
+| Bajas | 5 |
+| **Total** | **69** |
+
+Ver la tabla me ayudó a decidir: no era un aviso suelto que pudiera esperar, era una revisión completa pendiente.
+
+## Cómo lo resolví, paso a paso
+
+**1. Mirar antes de tocar.** Primero revisé qué alertas había y qué piezas estaban afectadas, para entender el alcance real en lugar de actualizar a ciegas. No todas las alertas tienen la misma importancia, y conviene saber cuáles son críticas antes de empezar.
+
+**2. Trabajar en un entorno independiente.** Hice los cambios en GitHub Codespaces, un entorno de desarrollo separado de la web publicada. Así, si algo se rompía durante la actualización, la página que ve cualquier visitante seguía intacta mientras yo probaba.
+
+**3. Actualizar las piezas principales.** Actualicé Next.js de la versión 14.2.5 a la 15.5.29, y React y React DOM a la 19.3.1. Después actualicé el resto de dependencias señaladas y resolví los ajustes de compatibilidad que fueron apareciendo, incluidos algunos problemas técnicos relacionados con los artículos del blog. Esta fue la parte más larga del día: cada actualización puede afectar a otra pieza, y hay que ir comprobando que el conjunto sigue encajando.
+
+**4. Comprobar antes de publicar.** Antes de dar el paso, validé el resultado con pruebas de compilación y vistas previas en Netlify. Es decir, revisé la web tal y como quedaría, sin tocar todavía la versión en vivo. Solo cuando la vista previa se comportó como esperaba, publiqué.
+
+**5. Verificar el resultado y dejar un recordatorio.** Tras publicar la nueva versión, volví a Dependabot y confirmé el cambio: de 69 alertas abiertas a cero. Para que no vuelva a acumularse una cifra así, dejé implantado un recordatorio semanal de mantenimiento preventivo. Diez minutos de revisión a la semana cuestan mucho menos que una jornada entera de puesta al día.
+
+![Infografía: de 69 alertas abiertas en Dependabot a cero, con los pasos detectar, actualizar, comprobar, publicar y mantener cada semana.](/blog/pagina-web-funciona-no-significa-segura-infografia.svg)
+
+## La IA como apoyo, no como piloto automático
+
+En este proceso me apoyé en ChatGPT como herramienta de aprendizaje y de trabajo: para entender qué significaba cada alerta, valorar el orden de las actualizaciones y resolver los errores de compatibilidad que iban surgiendo. Me parece importante decirlo con naturalidad, porque así trabajo hoy en muchas tareas: la inteligencia artificial me ayuda a avanzar más rápido y a comprender mejor lo que estoy haciendo.
+
+Pero hay una parte que no delego: comprobar. Cada cambio lo validé compilando el proyecto y revisando la vista previa antes de publicar, y el resultado final lo verifiqué en Dependabot, no en la respuesta de un chat. La IA propone y explica; la responsabilidad de lo que se publica sigue siendo mía. Esa combinación —apoyo de la IA y verificación propia— es la que me da confianza para mantener una web sin ser especialista en ciberseguridad.
+
+## Cero alertas no significa seguridad absoluta
+
+Quiero ser honesto con el resultado: terminar el día con cero alertas abiertas no convierte mi web en inexpugnable, y nadie debería prometer eso. Significa algo más concreto y más útil: ese día no quedaban avisos conocidos sin atender en las dependencias que uso.
+
+La seguridad web no es un estado que se alcanza una vez, es un hábito. Mañana puede publicarse una vulnerabilidad nueva en una pieza que hoy está al día, y Dependabot volverá a avisar. La diferencia es que ahora tengo un recordatorio semanal para mirarlo, en lugar de descubrirlo meses después con 69 alertas acumuladas. El mantenimiento preventivo no elimina todos los riesgos, pero evita el más evitable: el abandono.
+
+Esto vale igual para una web personal como la mía que para la tienda online o la página de un pequeño negocio. No hace falta un gran presupuesto ni un equipo técnico; hace falta una rutina: revisar los avisos, actualizar con cabeza, comprobar antes de publicar y repetir. Es la misma lógica que aplico en otros ámbitos de mi trabajo, desde [revisar facturas duplicadas antes de pagar](/blog/detectar-facturas-duplicadas-excel) hasta [analizar ventas](/blog/analizar-ventas-por-modelo-excel-python-pandas) para decidir dónde mirar primero: detectar pronto, con datos, sale más barato que corregir tarde.
+
+## Lo que aprendí durante la jornada
+
+La primera lección es que actualizar no es pulsar un botón. Cuando una pieza principal cambia de versión, otras pueden necesitar ajustes, y algunos problemas solo aparecen al compilar o al revisar páginas concretas, como me ocurrió con parte del blog. Por eso el orden importa tanto como la actualización en sí: trabajar en un entorno independiente, cambiar por pasos y comprobar cada avance me permitió resolver los fallos sin que la web publicada se viera afectada en ningún momento. Si hubiera actualizado directamente sobre la versión en vivo, cualquier error de compatibilidad lo habría visto cualquier visitante.
+
+La segunda lección es de gestión, no de tecnología. Las 69 alertas no aparecieron de golpe: se acumularon porque no tenía una rutina de revisión. En logística y en administración lo tengo claro desde hace años —el stock se revisa, las facturas se concilian, los vencimientos se controlan—, pero con mi propia web había caído en el error de fiarme de que «funciona bien». El problema no era la herramienta; Dependabot estaba avisando. El problema era que nadie estaba mirando los avisos con regularidad. Esa persona tenía que ser yo.
+
+Y la tercera: pedir ayuda, también a una IA, no sustituye el criterio. Hubo momentos en los que la explicación que recibía no encajaba con el error que veía, y tocaba contrastar, probar y volver atrás. Formarse de forma continua en un terreno que cambia tan rápido exige esa actitud: usar las herramientas disponibles, pero entender lo suficiente para decidir si lo que proponen es correcto.
+
+## Mi rutina semanal a partir de ahora
+
+Para que esto no vuelva a pasar, la revisión ha quedado convertida en una rutina breve y repetible:
+
+| Momento | Qué reviso |
+|---|---|
+| Cada semana | Alertas nuevas en Dependabot y su gravedad |
+| Si hay alertas | Actualizar en el entorno de desarrollo, nunca directamente en vivo |
+| Antes de publicar | Compilación correcta y vista previa revisada en Netlify |
+| Después de publicar | Comprobar la web en vivo y que Dependabot queda sin avisos abiertos |
+| Cada cierto tiempo | Revisión más amplia: versiones principales y estado general del proyecto |
+
+No es un sistema complejo ni requiere ser experto en seguridad. Requiere constancia. Y si algún día una alerta supera lo que sé resolver, la rutina también sirve para detectarla pronto y pedir ayuda profesional con tiempo, en lugar de descubrirla cuando ya es urgente.
+
+Si tienes una web o una tienda online y no sabes por dónde empezar, mi consejo es el mismo que me aplico: pregunta quién está mirando los avisos de seguridad y cada cuánto. Si la respuesta es «nadie» o «cuando surge un problema», ahí hay una mejora sencilla y barata esperando.
+
+## Qué demuestra esto de mi forma de trabajar
+
+Vengo de la logística y la gestión comercial, y hoy combino ese perfil con el comercio electrónico, el análisis de datos y la automatización. Este caso resume bien cómo trabajo: detecté un problema que no se veía, lo medí —69 alertas, clasificadas por gravedad—, lo resolví por pasos sin poner en riesgo lo que ya funcionaba, verifiqué el resultado y dejé un sistema para que no se repita.
+
+No es la parte más vistosa de tener una web. Nadie visita una página para admirar sus dependencias actualizadas. Pero es la parte que hace que todo lo demás —el contenido, la tienda, la imagen profesional— se sostenga sobre una base cuidada. Una web que funciona es el mínimo; una web mantenida es la que merece confianza.
+
+¿Y tú? ¿Cuándo fue la última vez que revisaste lo que no se ve de tu página web?
