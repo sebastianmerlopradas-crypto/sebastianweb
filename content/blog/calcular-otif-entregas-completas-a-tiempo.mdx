@@ -1,0 +1,76 @@
+---
+title: "Cómo calcular el OTIF y saber qué pedidos llegaron completos y a tiempo"
+date: "2026-12-28"
+description: "Calcula el OTIF con diez pedidos ficticios y aprende a contar entregas parciales, pedidos atrasados y expediciones pendientes sin duplicar registros."
+category: "Logística"
+---
+
+El viernes a las cinco, un cliente llama para preguntar por las dos cajas que le faltan. En la pantalla del almacén, el pedido figura como expedido. El transportista tiene un albarán firmado por ocho cajas. El cliente esperaba diez y las necesitaba todas para empezar a trabajar el lunes.
+
+¿Contarías ese pedido como una entrega puntual? Antes de contestar, conviene recuperar un dato que a veces se pierde entre tantos documentos. ¿Qué cantidad se había comprometido a entregar la empresa y para cuándo?
+
+El indicador OTIF, siglas de On Time In Full, permite medir qué proporción de los pedidos llegó completa dentro del plazo acordado. Vamos a calcularlo con un ejemplo ficticio que puedes reproducir en Excel.
+
+## Decide qué vas a contar
+
+Para este ejercicio vamos a evaluar los pedidos cuya fecha de entrega comprometida cae entre el lunes 14 y el viernes 18 de diciembre de 2026. Haremos la revisión al cierre del viernes, una vez terminado el plazo de recepción.
+
+Utilizaremos una fila por pedido y estas tres reglas.
+
+- El cliente acepta entregas anticipadas y parciales, siempre que reciba todo lo acordado antes de que termine el día pactado.
+- Solo cuentan las unidades correctas que el cliente haya aceptado. Si pidió dos referencias distintas, comprueba cada una por separado.
+- Un pedido vencido que sigue pendiente forma parte del cálculo aunque todavía carezca de albarán de entrega.
+
+Hay otras formas de medir el servicio. [McKinsey analiza las distintas definiciones del OTIF](https://www.mckinsey.com/capabilities/operations/our-insights/defining-on-time-in-full-in-the-consumer-sector) y explica por qué pueden variar los resultados. Para comparar meses o delegaciones, deja por escrito qué fecha utilizas y si cuentas pedidos, líneas o unidades.
+
+## Prepara diez pedidos en Excel
+
+Copia el siguiente bloque en la celda A1. Cada pedido del ejemplo contiene una única referencia. La última columna recoge las cajas aceptadas hasta el final del día pactado para cada pedido.
+
+```text
+Pedido	Día pactado	Cajas pedidas	Cajas en plazo
+P01	14	10	10
+P02	14	6	6
+P03	15	12	12
+P04	15	8	8
+P05	16	5	5
+P06	16	4	4
+P07	17	10	10
+P08	17	6	0
+P09	18	10	8
+P10	18	5	0
+```
+
+En E1 escribe «Cumple». Introduce la siguiente fórmula en E2 y cópiala hasta E11. En este ejemplo todos los pedidos tienen una cantidad positiva y las cuatro columnas están completas.
+
+```text
+=SI(D2=C2;1;0)
+```
+
+Cada pedido completo en plazo recibe un uno. Los demás reciben un cero. En F2 calcula la media de esos diez valores y aplica el formato de porcentaje.
+
+```text
+=PROMEDIO(E2:E11)
+```
+
+El resultado es **70 %**. Siete de los diez pedidos cumplen las condiciones acordadas. Puedes contrastar el cálculo con la [guía de Mecalux sobre el OTIF por pedido](https://www.mecalux.es/blog/otif).
+
+## Mira qué pasó con los últimos cuatro pedidos
+
+El P07 llegó en dos entregas de seis y cuatro cajas, ambas dentro del plazo. Cuenta como un único acierto. Si hubieras contado albaranes, habrías dado más peso a este pedido que a otro servido de una sola vez.
+
+El P08 llegó completo el viernes 18. Su fecha comprometida era el jueves 17. Aunque al cerrar la semana el cliente ya tenía sus seis cajas, la columna D conserva un cero. Sustituirlo por un seis borraría el retraso del informe.
+
+El P09 es el de la llamada del viernes. El cliente recibió ocho de diez cajas. Si añades las dos restantes el lunes siguiente, podrás cerrar el pedido operativo y conservar a la vez el incumplimiento de la semana anterior.
+
+El P10 sigue pendiente de expedición. Si preparas el informe a partir de los albaranes emitidos, este pedido podría desaparecer. El resultado aparente subiría al 77,8 % al dividir siete entre nueve. Ningún cliente habría recibido una caja más.
+
+## Convierte los tres avisos en tareas concretas
+
+Empezaría por el P10. Comprueba si la mercancía estaba disponible y si se llegó a preparar. Para el P09, coteja las cantidades preparadas, cargadas y recibidas. Para el P08, compara la hora de recogida con la de entrega antes de atribuir el retraso al transporte.
+
+En el siguiente informe guardaría junto a cada incidencia el motivo comprobado, la persona encargada de revisarla y la próxima actuación. Si falta el justificante, deja constancia de que la entrega está pendiente de verificar.
+
+La elección del documento de partida también importa en [el control de facturas duplicadas](/blog/detectar-facturas-duplicadas-excel). Y si quieres practicar cómo agrupar varias líneas sin perder información, tienes otro ejemplo en [el análisis de ventas con Python y pandas](/blog/analizar-ventas-por-modelo-excel-python-pandas).
+
+Para empezar la próxima revisión semanal, abre el listado de pedidos comprometidos y busca primero aquellos que todavía no tienen albarán. Es justo donde encontrarás el P10.
